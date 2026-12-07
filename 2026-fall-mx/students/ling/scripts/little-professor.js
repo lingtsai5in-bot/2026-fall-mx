@@ -1,10 +1,13 @@
+let number1, number2, number;
+let question = 1;
+let attempt = 1;
+const TOTAL_QUESTIONS = 10;
+const TOTAL_ATTEMPTS = 3;
+let math = "add";
+let difficulty = "easy";
+
 let i;
 const audioElements = document.querySelectorAll("audio");
-
-
-
-
-
 
 const audio = {
     error: null,
@@ -16,7 +19,6 @@ while (i < audioElements.length) {
     const audioElement = audioElements[i];
     const id = audioElement.id;
 
-
     if (id === "error") {
         audio.error = audioElement;
     } else if (id === "success") {
@@ -24,41 +26,24 @@ while (i < audioElements.length) {
     } else {
         clickSounds.push(audioElement);
     }
-
-
     i++;
 }
 
-
 const allButtons = document.querySelectorAll("button");
-
-
-
 
 const calcButtons = document.querySelectorAll(".buttons button");
 
-
 const displayElements = document.querySelectorAll(".display span")
 const display = makeObjectUsingList(displayElements);
-
-
-
-
 console.log(".disply", display);
 
-
-//find all elements of the bar
 const sidebarElements = document.querySelectorAll(".sidebar-element");
 const sidebar = makeObjectUsingList(sidebarElements);
-
-
 console.log(".sidebar", sidebar);
-
 
 //
 //HELPER FUNCTION
 //
-
 
 function makeObjectUsingList(list) {
     const container = {};
@@ -71,9 +56,6 @@ function makeObjectUsingList(list) {
     return container;
 }
 
-
-
-
 function hideAllDisplayElements() {
     i = 0;
     while (i < displayElements.length) {
@@ -81,7 +63,6 @@ function hideAllDisplayElements() {
         i++;
     }
 }
-
 
 function disableCalcButtons() {
     i = 0;
@@ -92,28 +73,21 @@ function disableCalcButtons() {
     }
 }
 
-
 function randomInteger(low, high) {
     return Math.floor(low + Math.random() * (high - low + 1));
 }
 
-
 function hide(element) {
     element.classList.add("hide");
-
-
 }
-
 
 function show(element) {
-    element.classList.remove("hide ");
+    element.classList.remove("hide");
 }
-
 
 //
 //EVENT LISTENERS
 //
-
 
 function playRandomClick() {
     const randomNumber = Math.floor(clickSounds.length * Math.random());
@@ -121,20 +95,32 @@ function playRandomClick() {
     item.play();
 }
 
-
 //
 //GAME MECHANICS
 //
 
+function startGame() {
+    hide(sidebar.startForm);
+    show(sidebar.nextForm);
+
+
+}
 
 function setup() {
     i = 0;
     while (i < allButtons.length) {
         let button = allButtons[i];
         button.addEventListener("click", playRandomClick);
+
+        if (button.id === "startButton") {
+            button.addEventListener("click", startGame);
+        }
         i++
     }
     hideAllDisplayElements();
     disableCalcButtons();
+
+    hide(sidebar.win);
+    hide(sidebar.nextForm);
 }
 setup();
