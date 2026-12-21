@@ -98,6 +98,15 @@ function show(element) {
 //EVENT LISTENERS
 //
 
+function changeSettings(event) {
+    if (event.target.name === "operator") {
+        math = event.target.value;
+    }
+    if (event.target.name === "difficulty") {
+        difficulty = event.target.value;
+    }
+}
+
 function pressButton(event) {
     let button = event.target;
     let buttonText = button.textContent;
@@ -124,12 +133,17 @@ function playRandomClick() {
 //
 
 function answerQuestion() {
+    if (display.guess.textContent === "") {
+        return;
+    }
+
     let guess = Number.parseInt(display.guess.textContent);
     if (guess === answer) {
         if (attempt === 1) {
             score++;
             sidebar.score.textContent = score;
         }
+        hide(display.try);
         show(display.correct);
         disableCalcButtons();
         sidebar.nextButton.disabled = false;
@@ -199,6 +213,26 @@ function nextQuestion() {
         number2 = randomInteger(low, high);
         answer = number1 + number2;
     }
+    if (math === "subtract") {
+        number1 = randomInteger(low, high);
+        number2 = randomInteger(low, high);
+        if (number2 > number1) {
+            let oldNumber1 = number1;
+            number1 = number2;
+            number2 = oldNumber1;
+        }
+        answer = number1 - number2;
+    }
+    if (math === "multiply") {
+        number1 = randomInteger(low, high);
+        number2 = randomInteger(low, high);
+        answer = number1 * number2;
+    }
+    if (math === "divide") {
+        number2 = randomInteger(low, high);
+        answer = randomInteger(low, high);
+        number1 = number2 * answer;
+    }
 
     display.number1.textContent = number1;
     display.number2.textContent = number2;
@@ -230,9 +264,10 @@ function setup() {
     i = 0;
     while (i < calcButtons.length) {
         calcButtons[i].addEventListener("click", pressButton);
-
         i++
     }
+
+    sidebar.startForm.addEventListener("change", changeSettings);
 
     hideAllDisplayElements();
     disableCalcButtons();
