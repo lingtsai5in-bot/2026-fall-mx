@@ -111,7 +111,26 @@ label {
   line-height: calc(1em + 2px);
 }
 
-input:checked + .setting {
+input:checked+.setting {
   background-color: rgb(136, 193, 255);
   color: white;
+}
+
+.setting-off {
+  line-height: 1em;
+  background-color: black;
+  color: white;
+}
+
+.setting-on {
+  display: none;
+}
+
+input:checked+.setting-off {
+  display: none;
+}
+
+input:checked+.setting-off+.setting-on {
+  display: inline-block;
+  translate: -1px 1px;
 }
